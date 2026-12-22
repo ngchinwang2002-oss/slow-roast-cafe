@@ -73,7 +73,11 @@
           <button type="button">義式咖啡</button>
           <button type="button">手作甜點</button>
         </div>
-        <input type="text" placeholder="搜尋飲品、風味或甜點……" />
+        <input
+          type="search"
+          aria-label="搜尋菜單"
+          placeholder="搜尋飲品、風味或甜點……"
+        />
         <div>
           <article>
             <h3>耶加雪菲・日曬</h3>
@@ -126,7 +130,29 @@
         <p>
           為確保每位客人的座位品質，建議提前一日預約；當日臨時想來也可直接致電或現場候位。
         </p>
-        <form></form>
+        <form>
+          <div>
+            <label for="name">姓名：</label>
+            <input type="text" id="name" minlength="2" required />
+          </div>
+          <div>
+            <label for="email">電子信箱：</label>
+            <input type="email" id="email" required />
+          </div>
+          <div>
+            <label for="date">預約日期：</label>
+            <input type="date" id="date" required />
+          </div>
+          <div>
+            <label for="number">預約人數：</label>
+            <input type="number" id="number" min="1" max="8" required />
+          </div>
+          <div>
+            <label for="notes">備註需求：</label>
+            <textarea name="notes" id="notes" rows="3"></textarea>
+          </div>
+          <button type="submit">送出預約</button>
+        </form>
       </section>
     </main>
     <footer>
@@ -134,7 +160,10 @@
       <address>店址：澳門某條安靜巷弄 18 號地下</address>
       <address>
         聯絡信箱：
-        <a href="mailto:hello@slowroast.example?subject=慢焙咖啡預約洽詢&body=您好，我想詢問……">hello@slowroast.example</a>
+        <a
+          href="mailto:hello@slowroast.example?subject=慢焙咖啡預約洽詢&body=您好，我想詢問……"
+          >hello@slowroast.example</a
+        >
       </address>
       <small>&copy; 2026 慢焙咖啡 Slow Roast. 本網站為前端練習專案。</small>
     </footer>
