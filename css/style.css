@@ -68,3 +68,60 @@ body {
 a {
   color: inherit;
 }
+
+/* 共用元件與區塊 */
+.section {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-block: var(--space-lg);
+  padding-inline: var(--space-sm);
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #fffdf9;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.feature-card,
+.menu-card {
+  background-color: var(--color-surface);
+  border: 1px solid;
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.form-group {
+  margin-bottom: var(--space-sm);
+}
+.form-group label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.booking-form input,
+.booking-form textarea {
+  width: 100%;
+  max-width: 520px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
