@@ -79,6 +79,7 @@
           placeholder="搜尋飲品、風味或甜點……"
         />
         <div>
+          <!-- 這裡要放置六個產品 -->
           <article>
             <h3>耶加雪菲・日曬</h3>
             <p>分類：手沖單品</p>
@@ -130,26 +131,40 @@
         <p>
           為確保每位客人的座位品質，建議提前一日預約；當日臨時想來也可直接致電或現場候位。
         </p>
+        <!-- 預約資料填寫 -->
         <form>
           <div>
             <label for="name">姓名：</label>
-            <input type="text" id="name" minlength="2" required />
+            <input name="name" type="text" id="name" minlength="2" required />
           </div>
           <div>
             <label for="email">電子信箱：</label>
-            <input type="email" id="email" required />
+            <input name="email" type="email" id="email" required />
           </div>
           <div>
             <label for="date">預約日期：</label>
-            <input type="date" id="date" required />
+            <input name="date" type="date" id="date" required />
           </div>
           <div>
-            <label for="number">預約人數：</label>
-            <input type="number" id="number" min="1" max="8" required />
+            <label for="guests_number">預約人數：</label>
+            <input
+              name="guests_number"
+              type="number"
+              id="guests_number"
+              min="1"
+              max="8"
+              placeholder="2"
+              required
+            />
           </div>
           <div>
             <label for="notes">備註需求：</label>
-            <textarea name="notes" id="notes" rows="3"></textarea>
+            <textarea
+              name="notes"
+              id="notes"
+              rows="3"
+              placeholder="需要靠窗插座、攜帶寵物推車等"
+            ></textarea>
           </div>
           <button type="submit">送出預約</button>
         </form>
