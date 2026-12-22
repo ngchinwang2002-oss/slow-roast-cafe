@@ -1,0 +1,70 @@
+/* 設計變數 */
+:root {
+  --color-bg: #f7f3ee;
+  --color-surface: #fffdf9;
+  --color-border: #e6ddd2;
+  --color-text: #2b211b;
+  --color-text-muted: #6b5b50;
+  --color-accent: #b35c2e;
+  --color-accent-hover: #8f4620;
+
+  --color-error: #b43a2f;
+  --color-success: #3f6f4e;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 48px;
+  --space-xl: 80px;
+}
+
+[data-theme="dark"] {
+  --color-bg: #181310;
+  --color-surface: #241d18;
+  --color-border: #3a2f27;
+  --color-text: #f4ece4;
+  --color-text-muted: #b8a99c;
+  --color-accent: #d9824b;
+  --color-accent-hover: #e69a6a;
+}
+
+/* 基礎重置 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+/* 全站預設排版 */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+}
