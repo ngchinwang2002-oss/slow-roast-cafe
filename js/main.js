@@ -98,6 +98,41 @@ function renderMenu(items) {
 
 renderMenu(menuItems);
 
+let currentCategory = "全部";
+let searchKeyword = "";
+
+function updateMenuView() {
+  const filteredMenuItems = menuItems.filter((item) => {
+    const matchesCategory =
+      currentCategory === "全部" || item.category === currentCategory;
+    const matchesKeyword =
+      searchKeyword === "" ||
+      item.name.toLowerCase().includes(searchKeyword) ||
+      item.description.toLowerCase().includes(searchKeyword);
+    return matchesCategory && matchesKeyword;
+  });
+  renderMenu(filteredMenuItems);
+}
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const searchInput = document.querySelector(".search-input");
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach((b) => {
+      b.classList.remove("is-active");
+    });
+    btn.classList.add("is-active");
+    currentCategory = btn.textContent.trim();
+    updateMenuView();
+  });
+});
+
+searchInput.addEventListener("input", () => {
+  searchKeyword = searchInput.value.trim().toLowerCase();
+  updateMenuView();
+});
+
 // FAQ 手風琴
 const faqQuestions = document.querySelectorAll(".faq-question");
 faqQuestions.forEach((btn) => {
