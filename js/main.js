@@ -10,12 +10,26 @@ menuToggle.addEventListener("click", () => {
 // 主題切換
 const html = document.querySelector("html");
 const themeToggle = document.querySelector(".theme-toggle");
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "dark") applyTheme("dark");
+
 themeToggle.addEventListener("click", () => {
-  const isDark = themeToggle.classList.toggle("is-dark");
-  themeToggle.textContent = isDark ? "日間模式" : "夜間模式";
-  if (isDark) html.setAttribute("data-theme", "dark");
-  else html.removeAttribute("data-theme");
+  const isCurrentlyDark = html.getAttribute("data-theme") === "dark";
+  const nextTheme = isCurrentlyDark ? "light" : "dark";
+  applyTheme(nextTheme);
+  localStorage.setItem("theme", nextTheme);
 });
+
+function applyTheme(theme) {
+  if (theme === "dark") {
+    html.setAttribute("data-theme", "dark");
+    themeToggle.textContent = "日間模式";
+  } else {
+    html.removeAttribute("data-theme");
+    themeToggle.textContent = "夜間模式";
+  }
+}
 
 // 菜單資料與篩選
 const menuItems = [
