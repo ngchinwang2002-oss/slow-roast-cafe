@@ -105,7 +105,7 @@ nav {
 .site-header.is-menu-open nav {
   display: block;
   order: 1;
-  width: 10%;
+  width: 100%;
 }
 
 .nav-list {
@@ -370,6 +370,18 @@ nav {
 }
 .faq-item.is-open .faq-answer {
   display: block;
+}
+.form-error {
+  color: var(--color-error);
+  font-size: 0.875rem;
+  margin: 4px 0 0;
+}
+.form-group.is-invalid input {
+  border-color: var(--color-error);
+}
+.form-status.is-success {
+  color: var(--color-success);
+  font-weight: 500;
 }
 
 @media (min-width: 768px) {

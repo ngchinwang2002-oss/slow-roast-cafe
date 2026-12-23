@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&family=Noto+Sans+TC:wght@500&family=Noto+Serif+TC:wght@600&family=Noto+Serif+TC:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
@@ -144,18 +144,21 @@
           為確保每位客人的座位品質，建議提前一日預約；當日臨時想來也可直接致電或現場候位。
         </p>
         <!-- 預約資料填寫 -->
-        <form class="booking-form">
+        <form class="booking-form" novalidate>
           <div class="form-group">
             <label for="name">姓名：</label>
             <input name="name" type="text" id="name" minlength="2" required />
+            <p class="form-error" aria-live="polite"></p>
           </div>
           <div class="form-group">
             <label for="email">電子信箱：</label>
             <input name="email" type="email" id="email" required />
+            <p class="form-error" aria-live="polite"></p>
           </div>
           <div class="form-group">
             <label for="date">預約日期：</label>
             <input name="date" type="date" id="date" required />
+            <p class="form-error" aria-live="polite"></p>
           </div>
           <div class="form-group">
             <label for="guests_number">預約人數：</label>
@@ -167,7 +170,8 @@
               max="8"
               placeholder="1~8人"
               required
-            />
+              />
+              <p class="form-error" aria-live="polite"></p>
           </div>
           <div class="form-group">
             <label for="notes">備註需求：</label>
@@ -179,6 +183,7 @@
             ></textarea>
           </div>
           <button class="btn btn-primary" type="submit">送出預約</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </section>
     </main>

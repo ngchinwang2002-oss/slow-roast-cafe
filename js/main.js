@@ -8,6 +8,15 @@ menuToggle.addEventListener("click", () => {
 });
 
 // 主題切換
+const html = document.querySelector("html");
+const themeToggle = document.querySelector(".theme-toggle");
+themeToggle.addEventListener("click", () => {
+  const isDark = themeToggle.classList.toggle("is-dark");
+  themeToggle.textContent = isDark ? "日間模式" : "夜間模式";
+  if (isDark) html.setAttribute("data-theme", "dark");
+  else html.removeAttribute("data-theme");
+});
+
 // 菜單資料與篩選
 const menuItems = [
   {
@@ -143,3 +152,59 @@ faqQuestions.forEach((btn) => {
 });
 
 // 預約表單驗證
+const bookingForm = document.querySelector(".booking-form");
+const nameInput = document.querySelector("#name");
+const emailInput = document.querySelector("#email");
+const dateInput = document.querySelector("#date");
+const guestsInput = document.querySelector("#guests_number");
+const formStatus = document.querySelector(".form-status");
+
+function clearErrors() {
+  bookingForm.querySelectorAll(".form-group").forEach((fg) => {
+    fg.classList.remove("is-invalid");
+  });
+  bookingForm.querySelectorAll(".form-error").forEach((fe) => {
+    fe.textContent = "";
+  });
+  formStatus.textContent = "";
+  formStatus.classList.remove("is-success");
+}
+
+function showFieldError(inputEl, message) {
+  const group = inputEl.closest(".form-group");
+  group.classList.add("is-invalid");
+  group.querySelector(".form-error").textContent = message;
+}
+
+bookingForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  clearErrors();
+  const nameValue = nameInput.value.trim();
+  const emailValue = emailInput.value.trim();
+  const dateValue = dateInput.value;
+  const guestsRaw = guestsInput.value.trim();
+  const guestsValue = Number(guestsRaw);
+
+  let isValid = true;
+  if (nameValue.length < 2) {
+    showFieldError(nameInput, "請輸入至少 2 個字的姓名");
+    isValid = false;
+  }
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (emailValue === "" || !emailPattern.test(emailValue)) {
+    showFieldError(emailInput, "請輸入有效的電子信箱");
+    isValid = false;
+  }
+  if (!dateValue) {
+    showFieldError(dateInput, "請選擇預約日期");
+    isValid = false;
+  }
+  if (guestsRaw === "" || guestsValue < 1 || guestsValue > 8) {
+    showFieldError(guestsInput, "請輸入 1 到 8 之間的預約人數");
+    isValid = false;
+  }
+  if (!isValid) return;
+  formStatus.textContent = `已收到${nameValue}於 ${dateValue}（${guestsValue} 位）的預約申請，我們將於 24 小時內寄出確認信。`;
+  formStatus.classList.add("is-success");
+  bookingForm.reset();
+});
