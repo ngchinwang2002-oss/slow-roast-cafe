@@ -1,14 +1,23 @@
 // 手機版漢堡選單
 const siteHeader = document.querySelector(".site-header");
 const menuToggle = document.querySelector(".menu-toggle");
+const navList = document.querySelector(".nav-list");
 
 menuToggle.addEventListener("click", () => {
   const isOpen = siteHeader.classList.toggle("is-menu-open");
   menuToggle.setAttribute("aria-expanded", isOpen);
 });
 
+const lis = navList.querySelectorAll("a");
+lis.forEach((li) => {
+  li.addEventListener("click", () => {
+    siteHeader.classList.remove("is-menu-open");
+    menuToggle.setAttribute("aria-expanded", false);
+  });
+});
+
 // 主題切換
-const html = document.querySelector("html");
+const html = document.documentElement;
 const themeToggle = document.querySelector(".theme-toggle");
 const savedTheme = localStorage.getItem("theme");
 
@@ -33,6 +42,7 @@ function applyTheme(theme) {
 
 // 菜單資料與篩選
 let menuItems = [];
+let isMenuLoaded = false;
 const menuGrid = document.querySelector(".menu-grid");
 
 async function loadMenu() {
@@ -46,6 +56,7 @@ async function loadMenu() {
     }
     const data = await response.json();
     menuItems = data;
+    isMenuLoaded = true;
     renderMenu(menuItems);
   } catch (error) {
     console.error(error);
@@ -90,6 +101,7 @@ let currentCategory = "全部";
 let searchKeyword = "";
 
 function updateMenuView() {
+  if (!isMenuLoaded) return;
   const filteredMenuItems = menuItems.filter((item) => {
     const matchesCategory =
       currentCategory === "全部" || item.category === currentCategory;

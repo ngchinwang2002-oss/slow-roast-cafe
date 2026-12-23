@@ -22,6 +22,8 @@
 
   --font-sans: "Noto Sans TC", sans-serif;
   --font-serif: "Noto Serif TC", serif;
+
+  --transition-fast: 0.2s ease;
 }
 
 [data-theme="dark"] {
@@ -128,9 +130,9 @@ nav {
   display: inline-block;
   padding: 8px 10px;
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 .nav-list a:hover {
   color: var(--color-accent);
@@ -153,9 +155,9 @@ nav {
   text-decoration: none;
   cursor: pointer;
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .btn:focus-visible,
@@ -242,9 +244,9 @@ nav {
   color: var(--color-text);
   cursor: pointer;
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 .filter-btn.is-active {
   background-color: var(--color-accent);
@@ -265,17 +267,16 @@ nav {
 
 .feature-card,
 .menu-card {
+  border: 1px solid var(--color-border);
   background-color: var(--color-surface);
-  border: 1px solid;
-  border-color: var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-md);
 }
 
 .menu-card {
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 .menu-card:hover {
   transform: translateY(-4px);
