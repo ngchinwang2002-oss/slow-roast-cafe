@@ -1,3 +1,12 @@
+// 手機版漢堡選單
+const siteHeader = document.querySelector(".site-header");
+const menuToggle = document.querySelector(".menu-toggle");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = siteHeader.classList.toggle("is-menu-open");
+  menuToggle.setAttribute("aria-expanded", isOpen);
+});
+
 // 主題切換
 // 菜單資料與篩選
 const menuItems = [
@@ -67,7 +76,7 @@ function renderMenu(items) {
   }
   const cardsHtml = items
     .map(
-      (item) => /*html*/`<article class="menu-card">
+      (item) => /*html*/ `<article class="menu-card">
       <h3>${item.name}</h3>
       <p class="menu-category">分類：${item.category}</p>
       <p class="menu-price">價格：MOP ${item.price}</p>
@@ -90,4 +99,12 @@ function renderMenu(items) {
 renderMenu(menuItems);
 
 // FAQ 手風琴
+const faqQuestions = document.querySelectorAll(".faq-question");
+faqQuestions.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const isOpen = btn.closest(".faq-item").classList.toggle("is-open");
+    btn.setAttribute("aria-expanded", isOpen);
+  });
+});
+
 // 預約表單驗證
