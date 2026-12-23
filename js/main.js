@@ -1,7 +1,5 @@
 // 主題切換
 // 菜單資料與篩選
-// FAQ 手風琴
-// 預約表單驗證
 const menuItems = [
   {
     id: 1,
@@ -58,17 +56,38 @@ const menuItems = [
     alt: "巴斯克",
   },
 ];
+const menuGrid = document.querySelector(".menu-grid");
 
-// console.table(menuItems);
-const pourOverItems = menuItems.filter((item) => item.category === "手沖單品");
-console.table(pourOverItems);
-const under55Items = menuItems.filter((item) => item.price < 55);
-console.table(under55Items);
-const keywordItems = menuItems.filter(
-  (item) =>
-    item.name.includes("檸檬") ||
-    item.name.includes("焦糖") ||
-    item.description.includes("檸檬") ||
-    item.description.includes("焦糖"),
-);
-console.table(keywordItems);
+function renderMenu(items) {
+  if (items.length === 0) {
+    menuGrid.innerHTML = /*html*/ `
+      <p class="menu-empty">找不到符合條件的飲品或甜點</p>
+      `;
+    return;
+  }
+  const cardsHtml = items
+    .map(
+      (item) => /*html*/`<article class="menu-card">
+      <h3>${item.name}</h3>
+      <p class="menu-category">分類：${item.category}</p>
+      <p class="menu-price">價格：MOP ${item.price}</p>
+      <p>${item.description}</p>
+      <img
+      class="menu-card-image"
+      src="${item.image}"
+      alt="${item.alt}"
+      width="800"
+      height="600"
+      loading="lazy"
+      />
+      </article>
+    `,
+    )
+    .join("");
+  menuGrid.innerHTML = cardsHtml;
+}
+
+renderMenu(menuItems);
+
+// FAQ 手風琴
+// 預約表單驗證
