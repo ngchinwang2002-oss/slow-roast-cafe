@@ -1,4 +1,4 @@
-/* 設計變數 */
+/* #region 設計變數 */
 :root {
   --color-bg: #f7f3ee;
   --color-surface: #fffdf9;
@@ -31,7 +31,9 @@
   --color-accent-hover: #e69a6a;
 }
 
-/* 基礎重置 */
+/* #endregion */
+
+/* #region 基礎重置 */
 *,
 *::before,
 *::after {
@@ -54,7 +56,9 @@ textarea {
   font: inherit;
 }
 
-/* 全站預設排版 */
+/* #endregion */
+
+/* #region 全站預設排版 */
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -67,7 +71,9 @@ a {
   color: inherit;
 }
 
-/* 共用元件與區塊 */
+/* #endregion */
+
+/* #region 共用元件與區塊 */
 .section {
   max-width: 1120px;
   padding-block: var(--space-lg);
@@ -449,3 +455,5 @@ nav {
     transition: none;
   }
 }
+
+/* #endregion */
